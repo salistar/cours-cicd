@@ -1,0 +1,7 @@
+name: Bonjour
+on: push
+jobs:
+  accueil:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Bonjour CI/CD"

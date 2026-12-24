@@ -1,0 +1,3 @@
+accueil:
+  script:
+    - echo "Bonjour CI/CD"
