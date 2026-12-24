@@ -1,3 +1,4 @@
-accueil:
+infos:
   script:
-    - echo "Bonjour CI/CD"
+    - date
+    - ls -la

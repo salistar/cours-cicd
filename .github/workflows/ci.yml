@@ -1,7 +1,9 @@
-name: Bonjour
+name: Infos
 on: push
 jobs:
-  accueil:
+  infos:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Bonjour CI/CD"
+      - uses: actions/checkout@v7
+      - run: date
+      - run: ls -la

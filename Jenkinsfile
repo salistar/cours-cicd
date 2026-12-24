@@ -1,9 +1,10 @@
 pipeline {
   agent any
   stages {
-    stage('Accueil') {
+    stage('Infos') {
       steps {
-        echo 'Bonjour CI/CD'
+        sh 'date'
+        sh 'ls -la'
       }
     }
   }
