@@ -1,16 +1,45 @@
-name: Tests
+name: Pipeline complet
 on: push
+permissions: { contents: read }
+env:
+  IMAGE: ghcr.io/salistar/tarif:${{ github.sha }}
 jobs:
-  tests:
+  tester:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        python: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
-        with:
-          python-version: ${{ matrix.python }}
+        with: { python-version: "3.12" }
       - run: pip install pytest
-      - run: python -m pytest -v
+      - run: python -m pytest --junitxml=rapport.xml
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with: { name: rapport, path: rapport.xml }
+  image:
+    needs: tester
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v7
+      - env: { TOKEN: "${{ secrets.GITHUB_TOKEN }}" }
+        run: |
+          echo "$TOKEN" | docker login ghcr.io \
+            -u "$GITHUB_ACTOR" --password-stdin
+          docker build -t "$IMAGE" .
+          docker push "$IMAGE"
+  recette:
+    needs: image
+    runs-on: ubuntu-latest
+    environment: recette
+    steps:
+      - uses: actions/checkout@v7
+      - run: sh deploy.sh recette "$IMAGE"
+  production:
+    needs: recette
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency: production
+    steps:
+      - uses: actions/checkout@v7
+      - run: sh deploy.sh production "$IMAGE"
