@@ -1,18 +1,16 @@
-name: CI
+name: Tests
 on: push
 jobs:
-  verifier:
+  tests:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - run: python3 -m compileall .
-  tester:
-    needs: verifier
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
       - run: pip install pytest
       - run: python -m pytest -v
