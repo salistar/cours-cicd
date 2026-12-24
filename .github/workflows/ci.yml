@@ -2,7 +2,7 @@ name: Pipeline complet
 on: push
 permissions: { contents: read }
 env:
-  IMAGE: ghcr.io/salistar/tarif:${{ github.sha }}
+  IMAGE: ghcr.io/salistar/cours-cicd:${{ github.sha }}
 jobs:
   tester:
     runs-on: ubuntu-latest
