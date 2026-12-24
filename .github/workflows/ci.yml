@@ -1,9 +1,12 @@
-name: Infos
+name: Tests
 on: push
 jobs:
-  infos:
+  tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: date
-      - run: ls -la
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest -v

@@ -1,10 +1,9 @@
 pipeline {
   agent any
   stages {
-    stage('Infos') {
+    stage('Tests') {
       steps {
-        sh 'date'
-        sh 'ls -la'
+        sh 'python3 -m pytest -v'
       }
     }
   }
