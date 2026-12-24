@@ -1,7 +1,13 @@
-name: Tests
+name: CI
 on: push
 jobs:
-  tests:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 -m compileall .
+  tester:
+    needs: verifier
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
